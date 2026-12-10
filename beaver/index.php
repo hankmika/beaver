@@ -3,7 +3,7 @@
 // By Jindrich "Hank" Mika, 2006-2026, hankmika.com
 
 // Set by release-please from commit messages; do not edit by hand
-define('BEAVER_VERSION', '2.1.0'); // x-release-please-version
+define('BEAVER_VERSION', '2.2.0'); // x-release-please-version
 
 // Get config
 require __DIR__ . '/beaver_config.php';

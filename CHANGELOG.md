@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/hankmika/beaver/compare/v2.1.0...v2.2.0) (2026-12-10)
+
+
+### Features
+
+* download checksum files instead of displaying them ([e5fe627](https://github.com/hankmika/beaver/commit/e5fe62776086bfbddc47be47461cbd2e7d50f311))
+
 ## [2.1.0](https://github.com/hankmika/beaver/compare/d311616...v2.1.0) (2026-11-19)
 
 ### Upgrading from 2.0
