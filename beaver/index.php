@@ -579,8 +579,14 @@ function isHiddenFile($name, $config) {
 	return in_array(strtolower(getFileExtension($name)), array_map('strtolower', CONF_IGNORE), true);
 }
 
+// Files that are downloaded instead of displayed when opened (checksums and signatures by default)
+function isDownloadFile($name) {
+	$extensions = defined('CONF_DOWNLOAD') ? CONF_DOWNLOAD : ['sha1', 'sha224', 'sha256', 'sha384', 'sha512', 'md5', 'sig', 'asc'];
+	return in_array(strtolower(getFileExtension($name)), array_map('strtolower', $extensions), true);
+}
+
 // Stream a file as-is, with support for conditional and range requests (needed for media seeking)
-function serveRawFile($fsPath) {
+function serveRawFile($fsPath, $download = false) {
 	$size = filesize($fsPath);
 	$mtime = filemtime($fsPath);
 	$start = 0;
@@ -590,7 +596,7 @@ function serveRawFile($fsPath) {
 	if (str_starts_with($mime, 'text/')) $mime .= '; charset=' . CONF_CHARSET;
 
 	header('Content-Type: ' . $mime);
-	header('Content-Disposition: inline; filename*=UTF-8\'\'' . rawurlencode(basename($fsPath)));
+	header('Content-Disposition: ' . ($download ? 'attachment' : 'inline') . '; filename*=UTF-8\'\'' . rawurlencode(basename($fsPath)));
 	header('Content-Security-Policy: default-src \'none\'; img-src \'self\'; media-src \'self\'; style-src \'unsafe-inline\'; sandbox');
 	header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
 	header('Accept-Ranges: bytes');
@@ -675,6 +681,11 @@ if (isset($_GET['raw']) && !($validPath && is_dir($systemPath))) {
 		exit;
 	}
 	serveRawFile($systemPath);
+}
+
+// Download-only files (e.g. checksums) are sent as-is even without ?raw, so tools like curl get the file itself
+if ($validPath && is_file($systemPath) && isDownloadFile(basename($systemPath)) && !isHiddenFile(basename($systemPath), readBeaverConfig(dirname($systemPath) . '/.beavercfg'))) {
+	serveRawFile($systemPath, true);
 }
 
 ?>

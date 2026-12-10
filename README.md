@@ -32,6 +32,7 @@ Contains app configuration constant definitions;
 - **CONF_BASE** (URL): Full HTTP address of the website.
 - **CONF_SCHEME** (color scheme array): Sets up colors for the website in light and dark mode. Default: 'light_bg' => '#E8DDCB', 'light_text' => '#033649', 'light_link' => '#031634', 'dark_bg' => '#131313', 'dark_text' => '#5cc147', 'dark_link' => '#7aff5f'
 - **CONF_IGNORE** (file extension list): All file extensions listed here will not be listed. Default: 'php', 'phtml', 'php5', 'php6', 'html', 'css'
+- **CONF_DOWNLOAD** (file extension list; optional): Files with these extensions are sent as a download instead of being displayed, so `curl -O` or a browser click gets the file itself. If the constant is missing from an older config, the default is used. Default: 'sha1', 'sha224', 'sha256', 'sha384', 'sha512', 'md5', 'sig', 'asc'
 - **CONF_CHARSET** (charset string): Character set to be used by the website.
 - **CONF_TITLE** (title string): HTML title to be used by the website.
 - **CONF_ROBOTS** (robots string): HTML robots meta setting. Default: index,follow

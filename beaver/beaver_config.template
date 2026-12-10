@@ -14,6 +14,8 @@ define('CONF_BASE', '');
 define('CONF_ICON', '');
 define('CONF_SCHEME', ['light_bg' => '#E8DDCB', 'light_text' => '#033649', 'light_link' => '#031634', 'dark_bg' => '#131313', 'dark_text' => '#5cc147', 'dark_link' => '#7aff5f']);
 define('CONF_IGNORE', ['php', 'phtml', 'php5', 'php6', 'html', 'css']);
+// File extensions that are downloaded as-is instead of being displayed in the browser.
+define('CONF_DOWNLOAD', ['sha1', 'sha224', 'sha256', 'sha384', 'sha512', 'md5', 'sig', 'asc']);
 define('CONF_CHARSET', 'UTF-8');
 define('CONF_TITLE', '');
 define('CONF_ROBOTS', 'index,follow'); // noindex,nofollow
